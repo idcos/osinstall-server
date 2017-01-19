@@ -24,7 +24,9 @@ func NewLogrusLogger(conf *config.Config) (logrusLogger *LogrusLogger) {
 	var logger = logrus.New()
 
 	formater := &logrus.TextFormatter{
-		DisableColors: true,
+		DisableColors:   true,
+		FullTimestamp:   true,
+		TimestampFormat: "2006-01-02 15:04:05",
 	}
 	logger.Formatter = formater
 
